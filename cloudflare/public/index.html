@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Free IP Geolocation Databases | geo.wp-statistics.com</title>
-    <meta name="description" content="Free IP geolocation lookup and databases for developers. Look up any IP address instantly via web or CLI (curl https://geo.wp-statistics.com). MaxMind GeoLite2 and DB-IP databases with city-level accuracy, updated automatically.">
-    <meta name="keywords" content="IP geolocation, IP lookup, MaxMind, GeoLite2, DB-IP, free database, API, curl, CLI, geolocation, IP address, country, city">
+    <meta name="description" content="Free IP geolocation lookup and databases for developers. Look up any IP address instantly via web or CLI (curl https://geo.wp-statistics.com). MaxMind GeoLite2, DB-IP and IP2Location LITE databases with city-level accuracy, updated automatically.">
+    <meta name="keywords" content="IP geolocation, IP lookup, MaxMind, GeoLite2, DB-IP, IP2Location, free database, API, curl, CLI, geolocation, IP address, country, city">
     <meta property="og:title" content="Free IP Geolocation Databases & IP Lookup | geo.wp-statistics.com">
     <meta property="og:description" content="Look up any IP address instantly. Free, auto-updated IP geolocation databases and API for developers. No auth required.">
     <meta property="og:type" content="website">
@@ -308,6 +308,7 @@
                             <div class="flex rounded-lg bg-slate-900 border border-slate-700 p-0.5">
                                 <button onclick="switchDB('maxmind')" id="db-tab-maxmind" class="db-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors bg-primary-500/20 text-primary-400">MaxMind</button>
                                 <button onclick="switchDB('dbip')" id="db-tab-dbip" class="db-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors text-slate-400 hover:text-white">DB-IP</button>
+                                <button onclick="switchDB('ip2location')" id="db-tab-ip2location" class="db-tab px-3 py-1.5 rounded-md text-sm font-medium transition-colors text-slate-400 hover:text-white">IP2Location</button>
                             </div>
                         </div>
                     </div>
@@ -392,7 +393,7 @@
                 </p>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- MaxMind Card -->
                 <div class="group relative rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 border border-slate-700/50 p-8 hover:border-primary-500/50 transition-all duration-300">
                     <div class="absolute inset-0 rounded-2xl bg-gradient-to-b from-primary-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
@@ -534,6 +535,79 @@
                                 </a>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <!-- IP2Location Card -->
+                <div class="group relative rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 border border-slate-700/50 p-8 hover:border-orange-500/50 transition-all duration-300">
+                    <div class="absolute inset-0 rounded-2xl bg-gradient-to-b from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                                    <svg class="w-7 h-7 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold">IP2Location LITE DB11</h3>
+                                    <p class="text-slate-400 text-sm">City, ZIP code and time zone</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-orange-500/10 text-orange-400 text-xs font-medium">NEW</span>
+                        </div>
+                        <div class="flex items-center space-x-2 mb-6 text-sm">
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span class="text-slate-400">Last updated:</span>
+                            <span class="text-orange-400 font-medium" id="ip2location-last-update">Loading...</span>
+                        </div>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center text-slate-300">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                City-level accuracy
+                            </div>
+                            <div class="flex items-center text-slate-300">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                Updated twice a month (1st and 15th)
+                            </div>
+                            <div class="flex items-center text-slate-300">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                ~40 MB compressed
+                            </div>
+                            <div class="flex items-center text-slate-300">
+                                <svg class="w-5 h-5 text-green-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                CC BY-SA 4.0 License
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="p-3 rounded-lg bg-slate-950 border border-slate-700">
+                                <code class="text-sm text-orange-400 break-all">https://cdn.jsdelivr.net/npm/ip2location-lite-db11/ip2location-lite-db11.mmdb.gz</code>
+                            </div>
+                            <div class="flex gap-3">
+                                <a href="https://cdn.jsdelivr.net/npm/ip2location-lite-db11/ip2location-lite-db11.mmdb.gz" class="flex-1 inline-flex items-center justify-center px-4 py-3 rounded-lg bg-orange-500 text-white font-medium hover:bg-orange-400 transition-colors">
+                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                                    </svg>
+                                    Download
+                                </a>
+                                <a href="https://github.com/wp-statistics/IP2Location-LITE-DB11" target="_blank" class="inline-flex items-center justify-center px-4 py-3 rounded-lg bg-slate-800 text-white font-medium hover:bg-slate-700 transition-colors border border-slate-700">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                        <p class="mt-4 text-xs text-slate-500">This site uses the <a href="https://lite.ip2location.com" target="_blank" rel="noopener" class="underline hover:text-slate-300">IP2Location LITE database</a> for <a href="https://www.ip2location.com" target="_blank" rel="noopener" class="underline hover:text-slate-300">IP geolocation</a>.</p>
                     </div>
                 </div>
             </div>
@@ -783,6 +857,17 @@ response = reader.<span class="text-yellow-400">city</span>(<span class="text-gr
                             </button>
                         </div>
                     </div>
+                    <div>
+                        <label class="text-sm text-slate-400 mb-2 block">IP2Location LITE DB11</label>
+                        <div class="flex items-center space-x-2">
+                            <code class="flex-1 p-3 rounded-lg bg-slate-900 text-orange-400 text-sm overflow-x-auto">https://cdn.jsdelivr.net/npm/ip2location-lite-db11/ip2location-lite-db11.mmdb.gz</code>
+                            <button onclick="navigator.clipboard.writeText('https://cdn.jsdelivr.net/npm/ip2location-lite-db11/ip2location-lite-db11.mmdb.gz')" class="p-3 rounded-lg bg-slate-700 hover:bg-slate-600 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -919,13 +1004,14 @@ response = reader.<span class="text-yellow-400">city</span>(<span class="text-gr
                     <ul class="space-y-2 text-slate-400">
                         <li><a href="https://www.maxmind.com" target="_blank" class="hover:text-white transition-colors">MaxMind</a></li>
                         <li><a href="https://db-ip.com" target="_blank" class="hover:text-white transition-colors">DB-IP</a></li>
+                        <li><a href="https://lite.ip2location.com" target="_blank" rel="noopener" class="hover:text-white transition-colors">IP2Location LITE</a></li>
                         <li><a href="https://wp-statistics.com" target="_blank" class="hover:text-white transition-colors">WP Statistics</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between text-slate-400 text-sm">
-                <p>Database by <a href="https://www.maxmind.com" target="_blank" class="text-primary-400 hover:underline">MaxMind</a> and <a href="https://db-ip.com" target="_blank" class="text-purple-400 hover:underline">DB-IP</a>. Distributed under CC BY-SA 4.0 and CC BY 4.0.</p>
+                <p>Database by <a href="https://www.maxmind.com" target="_blank" class="text-primary-400 hover:underline">MaxMind</a> and <a href="https://db-ip.com" target="_blank" class="text-purple-400 hover:underline">DB-IP</a>. This site uses the <a href="https://lite.ip2location.com" target="_blank" rel="noopener" class="text-orange-400 hover:underline">IP2Location LITE database</a> for <a href="https://www.ip2location.com" target="_blank" rel="noopener" class="text-orange-400 hover:underline">IP geolocation</a>. Distributed under CC BY-SA 4.0 and CC BY 4.0.</p>
                 <p class="mt-4 md:mt-0">Maintained with ❤️ by <a href="https://wp-statistics.com" target="_blank" class="text-white hover:underline">WP Statistics</a></p>
             </div>
         </div>
@@ -959,6 +1045,20 @@ response = reader.<span class="text-yellow-400">city</span>(<span class="text-gr
                 });
             } catch (e) {
                 document.getElementById('dbip-last-update').textContent = 'Dec 21, 2025';
+            }
+
+            try {
+                // Fetch IP2Location LITE DB11 package info
+                const ip2lRes = await fetch('https://registry.npmjs.org/ip2location-lite-db11');
+                const ip2lData = await ip2lRes.json();
+                const ip2lDate = new Date(ip2lData.time[ip2lData['dist-tags'].latest]);
+                document.getElementById('ip2location-last-update').textContent = ip2lDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+            } catch (e) {
+                document.getElementById('ip2location-last-update').textContent = 'Dec 15, 2026';
             }
         }
 

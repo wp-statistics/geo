@@ -12,6 +12,7 @@ set -e
 BUCKET="geo-databases"
 MAXMIND_URL="https://cdn.jsdelivr.net/npm/geolite2-city/GeoLite2-City.mmdb.gz"
 DBIP_URL="https://cdn.jsdelivr.net/npm/dbip-city-lite/dbip-city-lite.mmdb.gz"
+IP2LOCATION_URL="https://cdn.jsdelivr.net/npm/ip2location-lite-db11/ip2location-lite-db11.mmdb.gz"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -30,5 +31,6 @@ fetch_and_upload() {
 
 fetch_and_upload "$MAXMIND_URL" "GeoLite2-City.mmdb"
 fetch_and_upload "$DBIP_URL" "dbip-city-lite.mmdb"
+fetch_and_upload "$IP2LOCATION_URL" "ip2location-lite-db11.mmdb"
 
 echo "Done — latest databases uploaded to R2 bucket '$BUCKET'."

@@ -15,7 +15,7 @@
 - **Free Forever** - No API keys, no accounts, no rate limits
 - **Auto-Updated** - Databases updated automatically via GitHub Actions
 - **Lightning Fast CDN** - Served via jsDelivr with global edge locations
-- **Multiple Providers** - Choose between MaxMind GeoLite2 or DB-IP
+- **Multiple Providers** - Choose between MaxMind GeoLite2, DB-IP or IP2Location LITE
 - **City-Level Accuracy** - Get country, city, coordinates, and timezone
 - **Version History** - All versions preserved in npm registry
 - **IP Lookup API** - Look up any IP via web UI or CLI (`curl https://geo.wp-statistics.com`)
@@ -50,6 +50,21 @@ A lightweight alternative with smaller file size.
 | **GitHub** | [wp-statistics/DbIP-City-lite](https://github.com/wp-statistics/DbIP-City-lite) |
 | **npm** | [dbip-city-lite](https://www.npmjs.com/package/dbip-city-lite) |
 
+### IP2Location LITE DB11
+
+City, ZIP code and time zone data from IP2Location.
+
+| Property | Value |
+|----------|-------|
+| **CDN URL** | `https://cdn.jsdelivr.net/npm/ip2location-lite-db11/ip2location-lite-db11.mmdb.gz` |
+| **Update Frequency** | 1st and 15th of each month |
+| **Size** | ~40 MB (compressed) |
+| **License** | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| **GitHub** | [wp-statistics/IP2Location-LITE-DB11](https://github.com/wp-statistics/IP2Location-LITE-DB11) |
+| **npm** | [ip2location-lite-db11](https://www.npmjs.com/package/ip2location-lite-db11) |
+
+This site uses the [IP2Location LITE database](https://lite.ip2location.com) for [IP geolocation](https://www.ip2location.com).
+
 ---
 
 ## IP Lookup API
@@ -73,6 +88,9 @@ curl https://geo.wp-statistics.com?format=table"
 
 # Use a specific database
 curl https://geo.wp-statistics.com/api/lookup?ip=1.2.3.4&db=dbip"
+
+# Use IP2Location LITE DB11
+curl "https://geo.wp-statistics.com/api/lookup?ip=1.2.3.4&db=ip2location"
 ```
 
 ### Response Formats

@@ -11,6 +11,7 @@ import { openReader } from './mmdb.js';
 const DBS = {
   maxmind: { key: 'GeoLite2-City.mmdb', name: 'GeoLite2-City' },
   dbip: { key: 'dbip-city-lite.mmdb', name: 'DB-IP City Lite' },
+  ip2location: { key: 'ip2location-lite-db11.mmdb', name: 'IP2Location LITE DB11' },
 };
 
 // Per-isolate reader cache. Each reader keeps its own warm R2 block cache, so a
@@ -216,7 +217,8 @@ async function lookupResponse(request, env, ctx, queryIP, url) {
     if (hit) return hit;
   }
 
-  const dbKey = url.searchParams.get('db') === 'dbip' ? 'dbip' : 'maxmind';
+  const requestedDb = url.searchParams.get('db');
+  const dbKey = Object.prototype.hasOwnProperty.call(DBS, requestedDb) ? requestedDb : 'maxmind';
   const ip = queryIP || getClientIP(request);
   const format = detectFormat(request, url);
 
